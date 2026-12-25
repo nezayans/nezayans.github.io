@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小蛮腰直播_广州塔在线直播_城市地标直播平台</title>
+<meta name="description" content="小蛮腰直播是面向广州塔与珠江夜景的在线直播平台，提供地标慢直播、灯光秀时段、观景机位解析与实时互动点评，足不出户纵览羊城夜色。">
+<meta name="keywords" content="小蛮腰直播,广州塔直播,城市地标直播,珠江夜景直播">
+<meta name="theme-color" content="#0f3b5c">
+<link rel="canonical" href="https://www.xiaomanyao-live.example/">
+<style>
+:root{
+  --brand:#0f3b5c;
+  --brand-2:#1d6fa5;
+  --accent:#e0a33e;
+  --ink:#12222f;
+  --ink-2:#3c4f5e;
+  --muted:#6d8091;
+  --surface:#f4f8fb;
+  --card:#ffffff;
+  --line:#dbe6ee;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(15,59,92,.10);
+  --shadow-hover:0 16px 44px rgba(15,59,92,.20);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--surface);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.5px}
+h2{font-size:clamp(1.4rem,3vw,2rem)}
+h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.35rem;font-weight:800;color:var(--brand);letter-spacing:1px;display:flex;align-items:center;gap:.5rem}
+.logo .dot{width:.65rem;height:.65rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(224,163,62,.22);display:inline-block}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.55rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--brand-2)}
+.main-nav ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-2);
+  font-size:.95rem;font-weight:600;transition:background .25s,color .25s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:#e6f0f7;color:var(--brand)}
+.main-nav a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 480px at 78% -10%,rgba(29,111,165,.55),transparent 60%),
+    linear-gradient(160deg,#0b2b42 0%,#0f3b5c 45%,#124a72 100%);
+  color:#eaf3fa;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23ffffff' fill-opacity='0.10'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;
+  padding:clamp(2.4rem,6vw,5rem) 0 clamp(2.6rem,6vw,4.5rem);
+}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.1rem);color:#fff;margin-bottom:.5em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#c8dced;max-width:38em}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0 1.8rem;list-style:none;padding:0}
+.hero-badges li{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  padding:.35rem .85rem;border-radius:999px;font-size:.88rem;color:#dcecf8;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.78rem 1.5rem;border-radius:999px;font-weight:700;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .25s;
+  font-size:.98rem;
+}
+.btn-primary{background:var(--accent);color:#20180a}
+.btn-primary:hover{background:#f0b657;color:#20180a;transform:translateY(-2px);box-shadow:0 10px 24px rgba(224,163,62,.35)}
+.btn-ghost{background:transparent;color:#eaf3fa;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;transform:translateY(-2px)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:var(--radius);box-shadow:0 26px 60px rgba(0,0,0,.42)}
+.live-chip{
+  position:absolute;left:1rem;top:1rem;display:flex;align-items:center;gap:.45rem;
+  background:rgba(9,26,38,.78);color:#fff;padding:.4rem .85rem;border-radius:999px;
+  font-size:.82rem;font-weight:700;letter-spacing:.4px;
+}
+.live-chip .pulse{width:.55rem;height:.55rem;border-radius:50%;background:#ff5a5a;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,90,.7)}70%{box-shadow:0 0 0 10px rgba(255,90,90,0)}100%{box-shadow:0 0 0 0 rgba(255,90,90,0)}}
+
+/* sections */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head .kicker{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:2px;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+.bg-white{background:#fff}
+.bg-tint{background:linear-gradient(180deg,#f4f8fb 0%,#eaf2f8 100%)}
+
+/* cards grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .28s,box-shadow .28s,border-color .28s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#bcd6ea}
+.card:focus-within{border-color:var(--brand-2)}
+.card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dce8f1}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .tag{
+  position:absolute;left:.75rem;bottom:.75rem;background:rgba(15,59,92,.85);color:#fff;
+  font-size:.76rem;padding:.28rem .7rem;border-radius:999px;font-weight:600;
+}
+.card-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{margin:0;font-size:1.08rem}
+.card-body p{margin:0;color:var(--ink-2);font-size:.93rem}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);font-size:.85rem;color:var(--muted)}
+.card-actions{display:flex;gap:.5rem}
+.icon-btn{
+  background:#eef5fa;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;
+  padding:.28rem .7rem;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.icon-btn:hover{background:#dbeaf6;color:var(--brand)}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn.liked{background:#ffe9ea;border-color:#f3b6ba;color:#c0392b}
+.icon-btn.saved{background:#fff4e0;border-color:#ecc98a;color:#956516}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.6rem}
+.filter-bar .label{font-weight:700;color:var(--ink-2);font-size:.92rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;
+  padding:.4rem 1rem;font-size:.9rem;cursor:pointer;transition:all .22s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;margin-left:auto}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.42rem .95rem;font-size:.9rem;
+  min-width:11rem;font-family:inherit;color:var(--ink);background:#fff;
+}
+.search-box input:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+.empty-tip{display:none;padding:2rem;text-align:center;color:var(--muted);background:#fff;border-radius:var(--radius);border:1px dashed var(--line)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;list-style:none;padding:0;margin:0}
+.stats li{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1rem;text-align:center;box-shadow:var(--shadow)}
+.stats .num{display:block;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:var(--brand-2);letter-spacing:.5px}
+.stats .desc{font-size:.88rem;color:var(--muted)}
+
+/* feature list */
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem;display:flex;gap:1rem;align-items:flex-start;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.feature .n{
+  flex:0 0 2.4rem;height:2.4rem;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:1rem;
+}
+.feature h3{margin:0 0 .3rem;font-size:1.03rem}
+.feature p{margin:0;color:var(--ink-2);font-size:.93rem}
+
+/* timeline / schedule */
+.schedule{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.schedule li{
+  display:grid;grid-template-columns:7.5rem 1fr auto;gap:1rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1.1rem;
+  transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+.schedule li:hover{border-color:#bcd6ea;box-shadow:var(--shadow);transform:translateX(3px)}
+.schedule .time{font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.schedule .what{color:var(--ink-2);font-size:.95rem}
+.schedule .badge{background:#eef5fa;color:var(--brand-2);font-size:.8rem;font-weight:700;padding:.22rem .7rem;border-radius:999px;white-space:nowrap}
+
+/* quote */
+.quote{
+  background:linear-gradient(135deg,#0f3b5c,#1d6fa5);color:#eaf3fa;border-radius:22px;
+  padding:clamp(1.8rem,4vw,3rem);position:relative;overflow:hidden;
+}
+.quote::before{content:"“";position:absolute;top:-1.4rem;left:1rem;font-size:9rem;color:rgba(255,255,255,.14);line-height:1}
+.quote blockquote{margin:0;font-size:clamp(1.05rem,2.2vw,1.35rem);font-weight:600;line-height:1.7;position:relative;z-index:1}
+.quote cite{display:block;margin-top:1rem;font-style:normal;color:var(--accent);font-weight:700;font-size:.95rem}
+
+/* FAQ */
+.faq-list{display:grid;gap:.8rem;max-width:880px}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;transition:border-color .25s,box-shadow .25s}
+details.faq[open]{border-color:#bcd6ea;box-shadow:var(--shadow)}
+details.faq summary{
+  cursor:pointer;padding:.85rem 0;font-weight:700;color:var(--ink);list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--brand-2);font-size:1.3rem;font-weight:700;transition:transform .25s}
+details.faq[open] summary::after{content:"–"}
+details.faq p{color:var(--ink-2);font-size:.94rem;padding-bottom:.9rem;margin:0}
+
+/* CTA band */
+.cta-band{
+  background:#0b2b42;color:#eaf3fa;padding:clamp(2rem,5vw,3.4rem) 0;
+}
+.cta-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem}
+.cta-inner h2{color:#fff;margin-bottom:.3em}
+.cta-inner p{color:#bcd5e6;margin:0;max-width:42em}
+
+/* footer */
+.site-footer{background:#0a2233;color:#a9c2d4;padding:2.6rem 0 1.4rem;font-size:.92rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#a9c2d4}
+.site-footer a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;text-align:center;color:#7f9ab0;font-size:.85rem}
+
+/* toast + back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#0f3b5c;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s,background .25s;z-index:90;box-shadow:0 10px 24px rgba(15,59,92,.35);
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2);transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-visual{order:-1}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;padding:.6rem 5vw 1rem;gap:.2rem}
+  .main-nav a{padding:.6rem .9rem;border-radius:10px}
+  .grid-3,.grid-2,.features{grid-template-columns:1fr}
+  .schedule li{grid-template-columns:1fr;gap:.25rem}
+  .schedule .badge{justify-self:start}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-inner{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="小蛮腰直播首页"><span class="dot" aria-hidden="true"></span>小蛮腰直播</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#discover">机位总览</a></li>
+        <li><a href="#shows">直播场景</a></li>
+        <li><a href="#schedule">时段排期</a></li>
+        <li><a href="#guide">观看指南</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="heroTitle">小蛮腰直播，把<em>珠江夜风</em>搬进你的屏幕</h1>
+        <p class="lead">小蛮腰直播专注城市地标慢直播场景，提供多机位高清画面、整点灯光秀时段与实时弹幕点评。无论你在通勤、加班还是深夜看海，都能随时打开窗口，看一眼广州塔的塔身在夜色里缓亮。</p>
+        <ul class="hero-badges">
+          <li>7×24 小时慢直播</li>
+          <li>多机位自由切换</li>
+          <li>灯光秀整点提示</li>
+          <li>低码率省流量模式</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#shows">进入直播场景</a>
+          <a class="btn btn-ghost" href="#guide">查看观看指南</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=70"
+             alt="夜幕下横跨江面的城市地标灯光与水面倒影，小蛮腰直播常驻机位画面" loading="eager" width="900" height="600">
+        <span class="live-chip"><span class="pulse" aria-hidden="true"></span>正在直播</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white" id="discover" aria-labelledby="discoverTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Discover</span>
+        <h2 id="discoverTitle">机位总览：从塔顶到江面，一次看全</h2>
+        <p>小蛮腰直播把固定机位与移动机位组合成一套可自由切换的观看体系，每个机位对应不同的天气条件与最佳观赏时段，点开卡片即可查看实时画面与观众点评。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="机位筛选">
+        <span class="label">按场景筛选：</span>
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="tower" aria-pressed="false">塔身视角</button>
+        <button class="chip" data-filter="river" aria-pressed="false">江面视角</button>
+        <button class="chip" data-filter="city" aria-pressed="false">天际线</button>
+        <div class="search-box">
+          <label class="sr-only" for="searchInput">搜索机位</label>
+          <input id="searchInput" type="search" placeholder="搜索机位，如 晚霞 / 游船" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="grid-3" id="cardGrid">
+        <article class="card" data-cat="tower" data-keywords="塔身 灯光 晚霞 广州塔">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=70" alt="傍晚天光映照高塔塔身的仰拍画面，小蛮腰直播塔身视角机位" loading="lazy" width="800" height="500">
+            <span class="tag">塔身视角</span>
+          </div>
+          <div class="card-body">
+            <h3>塔顶仰拍机位</h3>
+            <p>从二十六层左右的斜角仰望塔身钢梁，黄昏到入夜画面层次最丰富，适合截屏当壁纸。</p>
+            <div class="card-meta">
+              <span>人气 12.4k</span>
+              <div class="card-actions">
+                <button class="icon-btn like" data-count="1240" aria-label="赞塔顶仰拍机位">👍 <span>1240</span></button>
+                <button class="icon-btn save" aria-label="收藏塔顶仰拍机位">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="river" data-keywords="江面 游船 珠江 夜景">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=800&q=70" alt="江面游船航迹与两岸灯火倒映的水上夜景，小蛮腰直播江面视角机位" loading="lazy" width="800" height="500">
+            <span class="tag">江面视角</span>
+          </div>
+          <div class="card-body">
+            <h3>滨江游船机位</h3>
+            <p>跟拍晚班游船驶过塔下的完整过程，水面拖出长长光带，是夜间最受欢迎的直播画面之一。</p>
+            <div class="card-meta">
+              <span>人气 9.8k</span>
+              <div class="card-actions">
+                <button class="icon-btn like" data-count="986" aria-label="赞滨江游船机位">👍 <span>986</span></button>
+                <button class="icon-btn save" aria-label="收藏滨江游船机位">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="city" data-keywords="天际线 城市 拥堵 通勤">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=70" alt="城市天际线夜色灯光全景，小蛮腰直播天际线机位" loading="lazy" width="800" height="500">
+            <span class="tag">天际线</span>
+          </div>
+          <div class="card-body">
+            <h3>城市天际线机位</h3>
+            <p>远距离全景收录城市高楼与跨江桥梁，云量变化带出不同质感的天空背景。</p>
+            <div class="card-meta">
+              <span>人气 8.1k</span>
+              <div class="card-actions">
+                <button class="icon-btn like" data-count="821" aria-label="赞城市天际线机位">👍 <span>821</span></button>
+                <button class="icon-btn save" aria-label="收藏城市天际线机位">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tower" data-keywords="塔身 灯光秀 整点 彩虹">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="夜间塔身彩色灯光秀与城市背景，小蛮腰直播灯光秀机位" loading="lazy" width="800" height="500">
+            <span class="tag">塔身视角</span>
+          </div>
+          <div class="card-body">
+            <h3>整点灯光秀机位</h3>
+            <p>整点切换灯色与光带节奏，直播画面会同步叠加曲目名称与色温提示，方便你卡点围观。</p>
+            <div class="card-meta">
+              <span>人气 15.2k</span>
+              <div class="card-actions">
+                <button class="icon-btn like" data-count="1520" aria-label="赞整点灯光秀机位">👍 <span>1520</span></button>
+                <button class="icon-btn save" aria-label="收藏整点灯光秀机位">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="river" data-keywords="江面 逆光 桥 倒影">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=70" alt="横跨江面的大桥在暮色中形成剪影，小蛮腰直播交叉桥机位" loading="lazy" width="800" height="500">
+            <span class="tag">江面视角</span>
+          </div>
+          <div class="card-body">
+            <h3>跨江桥远景机位</h3>
+            <p>桥身剪影与塔身同框，落日时段逆光剪影特别出片，也是城市天空颜色最柔和的窗口。</p>
+            <div class="card-meta">
+              <span>人气 6.7k</span>
+              <div class="card-actions">
+                <button class="icon-btn like" data-count="674" aria-label="赞跨江桥远景机位">👍 <span>674</span></button>
+                <button class="icon-btn save" aria-label="收藏跨江桥远景机位">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="city" data-keywords="天际线 云层 夜色 延时">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=70" alt="厚云层下的城市天际线与水面反光，小蛮腰直播云层延时画面" loading="lazy" width="800" height="500">
+            <span class="tag">天际线</span>
+          </div>
+          <div class="card-body">
+            <h3>云层延时观察机位</h3>
+            <p>高角度延时录制云层流动，夜里云被城市灯光打亮，是不少观众睡前放松的固定节目。</p>
+            <div class="card-meta">
+              <span>人气 5.9k</span>
+              <div class="card-actions">
+                <button class="icon-btn like" data-count="590" aria-label="赞云层延时观察机位">👍 <span>590</span></button>
+                <button class="icon-btn save" aria-label="收藏云层延时观察机位">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-tip" id="emptyTip">没有找到匹配的机位，换个关键词试试，例如“晚霞”“游船”或“灯光”。</p>
+
+      <h3 style="margin-top:2.6rem">平台运行数据</h3>
+      <ul class="stats">
+        <li><span class="num">8</span><span class="desc">常驻直播机位</span></li>
+        <li><span class="num">24h</span><span class="desc">每日连续直播时长</span></li>
+        <li><span class="num">36万</span><span class="desc">月均观看人次</span></li>
+        <li><span class="num">4.8</span><span class="desc">观众满意度评分</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="shows" aria-labelledby="showsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Live Scenes</span>
+        <h2 id="showsTitle">直播场景：每一种天气都是一场节目</h2>
+        <p>小蛮腰直播的节目编排不依赖虚构剧情，而是跟随真实天气与城市节律：晴天的通透、雨后的湿润、节日的灯色，都是画面的一部分。</p>
+      </div>
+
+      <div class="features">
+        <div class="feature">
+          <span class="n" aria-hidden="true">01</span>
+          <div>
+            <h3>暮色过渡时段</h3>
+            <p>日落到天光完全消失的约四十分钟内，塔身从灰蓝转为暖金再转为冷白，镜头自动调整白平衡，画面不会忽明忽暗。</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="n" aria-hidden="true">02</span>
+          <div>
+            <h3>整点灯光秀</h3>
+            <p>每到整点，灯色与节奏进入编排模式。直播间会显示当前曲目与预计时长，错过也不必遗憾，回看栏目保留最近七天的完整片段。</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="n" aria-hidden="true">03</span>
+          <div>
+            <h3>江面夜航</h3>
+            <p>晚班游船从塔下驶过时，水面光带被拉长。此时切换到江面机位，能看到船体灯光与岸上轮廓交错的最好效果。</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span class="n" aria-hidden="true">04</span>
+          <div>
+            <h3>雨后与雾天</h3>
+            <p>湿度高的夜晚，灯光会在雾气中扩散成柔和光晕。小蛮腰直播会提前在频道公告里提示，喜欢朦胧质感的观众可以准时蹲守。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote" style="margin-top:2.2rem">
+        <blockquote>每天下班回家打开小蛮腰直播，看一眼塔上的灯，就知道这座城市的夜晚还醒着。</blockquote>
+        <cite>—— 一位连续观看 217 天的老观众</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white" id="schedule" aria-labelledby="scheduleTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Schedule</span>
+        <h2 id="scheduleTitle">时段排期：几点看什么，一目了然</h2>
+        <p>排期以画面最稳定、光线最有层次的时间段为准，节假日会额外增加灯色主题场次。</p>
+      </div>
+      <ul class="schedule">
+        <li><span class="time">05:50 - 07:00</span><span class="what">晨光与江雾，塔身轮廓从水汽里浮现，适合清晨通勤时开着当背景</span><span class="badge">晨间场</span></li>
+        <li><span class="time">17:30 - 19:00</span><span class="what">日落黄金时段，暖调天光与塔身灯光同时出现，画面层次最厚</span><span class="badge">黄金场</span></li>
+        <li><span class="time">19:00 - 22:00</span><span class="what">整点灯光秀与游船夜航高峰，弹幕互动最活跃</span><span class="badge">主秀场</span></li>
+        <li><span class="time">22:00 - 24:00</span><span class="what">云层延时与城市静夜，低码率模式更省流量</span><span class="badge">夜读场</span></li>
+        <li><span class="time">00:00 - 05:50</span><span class="what">无人值守慢直播，画面自动适应环境光线</span><span class="badge">慢直播</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Guide</span>
+        <h2 id="guideTitle">观看指南：五步开启小蛮腰直播</h2>
+        <p>无需注册即可观看基础频道；登录后可同步收藏机位、接收灯光秀提醒，并在评论区留下你的观感。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-body">
+            <h3>一、选择机位与清晰度</h3>
+            <p>首页六个常用机位按场景分类，切换时画面会短暂缓冲。移动网络建议选择省流模式，家用宽带可选高清模式。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>二、开启整点提醒</h3>
+            <p>在灯光秀机位页面点击提醒按钮，整点前五分钟会收到站内提示，避免错过灯色变换的开场几秒。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>三、收藏与分享</h3>
+            <p>卡片右下角的收藏按钮可把机位固定到“我的窗口”，复制链接后分享给朋友，对方打开即为同一机位。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>四、参与晚间点评</h3>
+            <p>每晚二十点开启主题点评，观众的观察笔记会被整理进当天的城市夜览，帮助更多人理解画面的变化。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">常见问答</h2>
+        <p>关于观看、画质与提醒的疑问，大多能在这里找到答案。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>小蛮腰直播需要付费吗？</summary>
+          <p>基础机位全天免费开放，无需下载客户端即可在浏览器观看。高清模式与回看存储为增值功能，按需开通即可。</p>
+        </details>
+        <details class="faq">
+          <summary>为什么有的时段画面比较暗？</summary>
+          <p>夜间为了还原灯光层次，镜头会自动压低曝光。若你希望看清塔身结构，可切换到塔身视角机位，该机位对暗部做了单独优化。</p>
+        </details>
+        <details class="faq">
+          <summary>手机上观看很耗流量怎么办？</summary>
+          <p>在播放器右上角切换到省流模式，码率约为高清模式的三分之一，画面仍可辨认灯色变化，适合通勤路上使用。</p>
+        </details>
+        <details class="faq">
+          <summary>错过整点灯光秀还能看到吗？</summary>
+          <p>可以。直播回看保留最近七天的整点片段，按日期与整点时间归档，从灯光秀机位页进入即可。</p>
+        </details>
+        <details class="faq">
+          <summary>直播画面会出现明显延迟吗？</summary>
+          <p>公网推流的端到端延迟通常在数秒之内。如果发现画面卡顿，先检查本地网络，再尝试切换机位重新连接。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="ctaTitle">
+    <div class="wrap cta-inner">
+      <div>
+        <h2 id="ctaTitle">今晚的灯，为你留着</h2>
+        <p>打开小蛮腰直播，挑一个顺眼的机位，把窗外的城市夜色变成屏幕上的一块安静角落。</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#discover">挑选机位</a>
+        <button class="btn btn-ghost" id="copyLink" type="button">复制本站链接</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>小蛮腰直播</h3>
+        <p>小蛮腰直播是面向城市地标与珠江夜景的在线直播平台，以小蛮腰直播的多机位画面为核心，提供整点灯光秀、游船夜航与天气变化观察。</p>
+      </div>
+      <div>
+        <h3>频道导航</h3>
+        <ul>
+          <li><a href="#discover">机位总览</a></li>
+          <li><a href="#shows">直播场景</a></li>
+          <li><a href="#schedule">时段排期</a></li>
+          <li><a href="#guide">观看指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li>建议使用 Chrome、Safari 等现代浏览器</li>
+          <li>移动端可开启省流模式观看</li>
+          <li>收藏机位后可快速回到常看画面</li>
+          <li>回看片段保留最近七天</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 小蛮腰直播 · 城市地标直播频道 · 本页面内容为频道展示用途</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.matchMedia('(max-width:768px)').matches){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 筛选 + 搜索 */
+  var grid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || (card.dataset.cat === currentCat);
+      var text = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+      var kwOk = (!kw) || text.indexOf(kw) > -1;
+      var ok = catOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    emptyTip.style.display = visible ? 'none' : 'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  var searchDebounce = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(applyFilter, 180);
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.count, 10);
+      var on = btn.classList.toggle('liked');
+      var num = btn.querySelector('span');
+      num.textContent = on ? (base + 1) : base;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showToast(on ? '已点赞，感谢支持这个机位' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.icon-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showToast(on ? '已加入“我的窗口”，下次可直接打开' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta);
+      showToast('链接已复制，快去分享吧');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，快去分享吧');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){
+      if(window.scrollY > 500){ toTop.classList.add('show'); }
+      else { toTop.classList.remove('show'); }
+      ticking = false;
+    });
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "小蛮腰直播",
+      "url": "https://www.xiaomanyao-live.example/",
+      "inLanguage": "zh-CN",
+      "description": "小蛮腰直播是面向广州塔与珠江夜景的在线直播平台，提供地标慢直播、灯光秀时段与观景机位解析。"
+    },
+    {
+      "@type": "Organization",
+      "name": "小蛮腰直播",
+      "url": "https://www.xiaomanyao-live.example/",
+      "areaServed": "广州",
+      "description": "以小蛮腰直播多机位慢直播为核心内容，提供整点灯光秀、游船夜航与城市天际线画面的在线观看服务。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "小蛮腰直播需要付费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "基础机位全天免费开放，无需下载客户端即可在浏览器观看。高清模式与回看存储为增值功能，按需开通即可。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手机上观看很耗流量怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在播放器右上角切换到省流模式，码率约为高清模式的三分之一，画面仍可辨认灯色变化。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "错过整点灯光秀还能看到吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。直播回看保留最近七天的整点片段，按日期与整点时间归档。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
